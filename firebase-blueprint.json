@@ -1,0 +1,178 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Private owner-only user account metadata, PII, and synced preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the account owner." },
+        "email": { "type": "string", "description": "Optional private email address visible only to the owner." },
+        "themeMode": { "type": "string", "enum": ["dark", "amoled", "light", "system"] },
+        "privacyLastSeen": { "type": "string", "enum": ["everyone", "contacts", "nobody"] },
+        "readReceiptsEnabled": { "type": "boolean" },
+        "notificationsEnabled": { "type": "boolean" },
+        "language": { "type": "string", "description": "Preferred UI language code or name." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." }
+      },
+      "required": [
+        "userId",
+        "themeMode",
+        "privacyLastSeen",
+        "readReceiptsEnabled",
+        "notificationsEnabled",
+        "language",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public non-PII profile document used for contact discovery and chat headers.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "username": { "type": "string" },
+        "usernameLower": { "type": "string" },
+        "bio": { "type": "string" },
+        "avatarData": { "type": "string", "description": "Optional bounded base64 data URI or URL." },
+        "coverData": { "type": "string", "description": "Optional bounded base64 data URI or URL." },
+        "onlineState": { "type": "string", "enum": ["online", "away", "offline"] },
+        "discoverable": { "type": "boolean" },
+        "lastSeenAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "username",
+        "usernameLower",
+        "onlineState",
+        "discoverable",
+        "lastSeenAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Direct (1:1) or group conversation metadata and participant state.",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["direct", "group"] },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "avatarData": { "type": "string" },
+        "memberUids": { "type": "array", "description": "Bounded list of participant UIDs (max 50)." },
+        "adminUids": { "type": "array", "description": "Bounded list of admin UIDs (max 20)." },
+        "createdBy": { "type": "string" },
+        "lastMessageText": { "type": "string" },
+        "lastMessageSenderId": { "type": "string" },
+        "lastMessageType": { "type": "string", "enum": ["text", "image", "video", "document", "voice", "sticker", "system"] },
+        "lastMessageAt": { "type": "string", "format": "date-time" },
+        "pinnedBy": { "type": "array" },
+        "archivedBy": { "type": "array" },
+        "mutedBy": { "type": "array" },
+        "unreadCounts": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "type",
+        "title",
+        "memberUids",
+        "adminUids",
+        "createdBy",
+        "lastMessageText",
+        "lastMessageSenderId",
+        "lastMessageType",
+        "lastMessageAt",
+        "pinnedBy",
+        "archivedBy",
+        "mutedBy",
+        "unreadCounts",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "Real-time message inside a conversation with denormalized memberUids.",
+      "type": "object",
+      "properties": {
+        "conversationId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "type": { "type": "string", "enum": ["text", "image", "video", "document", "voice", "sticker"] },
+        "text": { "type": "string" },
+        "attachmentName": { "type": "string" },
+        "attachmentMimeType": { "type": "string" },
+        "attachmentSizeBytes": { "type": "number" },
+        "attachmentData": { "type": "string" },
+        "voiceDurationMs": { "type": "number" },
+        "replyToMessageId": { "type": "string" },
+        "replyToSenderName": { "type": "string" },
+        "replyToText": { "type": "string" },
+        "forwardedFrom": { "type": "string" },
+        "reactions": { "type": "object" },
+        "readBy": { "type": "array" },
+        "edited": { "type": "boolean" },
+        "deleted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "conversationId",
+        "memberUids",
+        "senderId",
+        "senderName",
+        "type",
+        "text",
+        "reactions",
+        "readBy",
+        "edited",
+        "deleted",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TypingStatus": {
+      "title": "TypingStatus",
+      "description": "Ephemeral typing indicator document scoped per user inside a conversation.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "typing": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "memberUids", "typing", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Private owner-only user account and synced settings."
+    },
+    "/userProfiles/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Public non-PII user profiles for contacts and chat headers."
+    },
+    "/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "Direct and group conversation documents."
+    },
+    "/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/Message" },
+      "description": "Messages subcollection with denormalized memberUids."
+    },
+    "/conversations/{conversationId}/typing/{userId}": {
+      "schema": { "$ref": "#/entities/TypingStatus" },
+      "description": "Per-member typing indicators with denormalized memberUids."
+    }
+  }
+}

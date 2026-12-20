@@ -1,0 +1,6 @@
+{
+  "name": "Rock Chat",
+  "description": "Premium native Android messaging platform with real-time private and group chats, reactions, voice notes, media sharing, and Dark/AMOLED/Light themes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
